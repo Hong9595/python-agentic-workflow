@@ -120,19 +120,6 @@ Auto-enforcement hooks in `hooks/python-hooks.json`:
 - **Linting**: ruff, mypy
 - **Security**: pip-audit
 
-## Tool Mapping (from Flutter)
-
-| Flutter | Python |
-|---------|--------|
-| `dart format` | `ruff format` |
-| `flutter analyze` | `ruff check` + `mypy` |
-| `flutter test` | `pytest` |
-| `flutter test --coverage` | `pytest --cov=app` |
-| `mocktail` | `unittest.mock` |
-| Riverpod | FastAPI Depends / Django DI |
-| Widget tests | CLI tests (CliRunner) |
-| `integration_test/` | `tests/e2e/` |
-
 ## License
 
 MIT
