@@ -1,0 +1,64 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "FILE_PATH=$(cat | jq -r '.tool_input.file_path // empty'); if [ -n \"$FILE_PATH\" ] && echo \"$FILE_PATH\" | grep -q '\\.py$'; then ruff format \"$FILE_PATH\" 2>/dev/null; fi",
+            "timeout": 30,
+            "statusMessage": "ruff format"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "FILE_PATH=$(cat | jq -r '.tool_input.file_path // empty'); if [ -n \"$FILE_PATH\" ] && echo \"$FILE_PATH\" | grep -q '\\.py$' && ! echo \"$FILE_PATH\" | grep -qE '(^|/)tests/' && grep -qE '\\bprint\\(' \"$FILE_PATH\" 2>/dev/null; then echo '{\"decision\": \"allow\", \"reason\": \"WARNING: print() found in '\"$FILE_PATH\"'. Use logging module instead.\"}'; fi",
+            "timeout": 10,
+            "statusMessage": "print() check"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "CMD=$(cat | jq -r '.tool_input.command // empty'); if echo \"$CMD\" | grep -qE 'git\\s+(add|stage)' && echo \"$CMD\" | grep -qE '\\.env($|\\s|\")'  ; then echo '{\"decision\": \"block\", \"reason\": \"BLOCKED: .env file must not be committed. Add it to .gitignore.\"}'; fi",
+            "timeout": 10,
+            "statusMessage": ".env commit guard"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "CMD=$(cat | jq -r '.tool_input.command // empty'); if echo \"$CMD\" | grep -qE 'git\\s+commit'; then PLAN_DIR='.claude/plans'; if [ -d \"$PLAN_DIR\" ]; then for RUN in \"$PLAN_DIR\"/*.run.md; do [ -f \"$RUN\" ] || continue; if grep -qE '## Step Record: S' \"$RUN\"; then LAST_RECORD=$(grep -n '## Step Record: S' \"$RUN\" | tail -1 | cut -d: -f1); TAIL=$(tail -n +\"$LAST_RECORD\" \"$RUN\"); STATUS=$(echo \"$TAIL\" | grep -oP '(?<=- Status: )\\S+' | head -1); if [ \"$STATUS\" != 'PASS' ] && [ \"$STATUS\" != 'BLOCKED' ]; then echo \"{\\\"decision\\\": \\\"block\\\", \\\"reason\\\": \\\"BLOCKED: Last step record in $(basename $RUN) has Status=$STATUS. Complete the step record before committing.\\\"}\"; exit 0; fi; CR_EXEC=$(echo \"$TAIL\" | grep -oP '(?<=Executed: )\\S+' | head -1); if [ \"$CR_EXEC\" = 'NO' ]; then echo \"{\\\"decision\\\": \\\"block\\\", \\\"reason\\\": \\\"BLOCKED: Code Review not executed in last step of $(basename $RUN). Run code-reviewer before committing.\\\"}\"; exit 0; fi; fi; done; fi; fi",
+            "timeout": 30,
+            "statusMessage": "plan/run sync"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "MODIFIED=$(git diff --name-only --diff-filter=AM 2>/dev/null | grep '\\.py$' | grep -vE '(^|/)tests/' || true); if [ -n \"$MODIFIED\" ]; then FOUND=$(echo \"$MODIFIED\" | xargs grep -l '\\bprint(' 2>/dev/null | tr '\\n' ', ' | sed 's/, $//'); if [ -n \"$FOUND\" ]; then echo \"{\\\"decision\\\": \\\"block\\\", \\\"reason\\\": \\\"print() found in modified files: $FOUND. Remove or replace with logging module.\\\"}\"; fi; fi",
+            "timeout": 30,
+            "statusMessage": "print() audit"
+          }
+        ]
+      }
+    ]
+  }
+}

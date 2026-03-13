@@ -1,0 +1,23 @@
+{
+  "name": "python-agentic-workflow",
+  "owner": {
+    "name": "Hong9595"
+  },
+  "metadata": {
+    "description": "Complete agentic development workflow for Python projects"
+  },
+  "plugins": [
+    {
+      "name": "python-agentic-workflow",
+      "source": "./",
+      "description": "Plan with deep codebase exploration, implement with TDD, and validate with static analysis and E2E tests",
+      "author": {
+        "name": "Hong9595"
+      },
+      "repository": "https://github.com/Hong9595/python-agentic-workflow",
+      "license": "MIT",
+      "keywords": ["python", "tdd", "fastapi", "pytest", "e2e"],
+      "category": "workflow"
+    }
+  ]
+}

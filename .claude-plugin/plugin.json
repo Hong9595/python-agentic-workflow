@@ -1,0 +1,38 @@
+{
+  "name": "python-agentic-workflow",
+  "version": "1.0.0",
+  "description": "Complete agentic development workflow for Python projects. Plan with deep codebase exploration, implement with TDD (Service/API/CLI), and validate with static analysis, full test suite, and E2E tests.",
+  "author": {
+    "name": "Hong9595"
+  },
+  "repository": "https://github.com/Hong9595/python-agentic-workflow",
+  "license": "MIT",
+  "keywords": [
+    "python",
+    "tdd",
+    "agentic",
+    "workflow",
+    "test-driven-development",
+    "fastapi",
+    "django",
+    "flask",
+    "pytest",
+    "sqlalchemy",
+    "pydantic",
+    "code-review",
+    "security",
+    "e2e",
+    "claude-code"
+  ],
+  "agents": [
+    "./agents/python-tdd-guide.md",
+    "./agents/python-api-tdd-guide.md",
+    "./agents/python-cli-tdd-guide.md",
+    "./agents/python-e2e-guide.md",
+    "./agents/code-explorer.md",
+    "./agents/code-architect.md",
+    "./agents/code-reviewer.md",
+    "./agents/security-reviewer.md"
+  ],
+  "commands": ["./commands/"]
+}
