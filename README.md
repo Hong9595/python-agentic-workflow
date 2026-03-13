@@ -6,7 +6,7 @@ Complete agentic development workflow for Python projects. Plan with deep codeba
 
 ```bash
 # From marketplace
-/plugin marketplace add hongikAn/python-agentic-workflow
+/plugin marketplace add Hong9595/python-agentic-workflow
 
 # From local directory
 /plugin add ./python-agentic-workflow
