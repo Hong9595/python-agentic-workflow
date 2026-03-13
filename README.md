@@ -4,13 +4,32 @@ Complete agentic development workflow for Python projects. Plan with deep codeba
 
 ## Installation
 
-```bash
-# From marketplace
-/plugin marketplace add Hong9595/python-agentic-workflow
+### Step 1: Register Marketplace
 
-# From local directory
-/plugin add ./python-agentic-workflow
+Add to `~/.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "python-agentic-workflow": {
+      "source": {
+        "source": "github",
+        "repo": "Hong9595/python-agentic-workflow"
+      }
+    }
+  }
+}
 ```
+
+### Step 2: Install Plugin
+
+Run in Claude Code:
+
+```
+/plugin add
+```
+
+Search for `python-agentic-workflow` and install.
 
 ## Workflow
 
